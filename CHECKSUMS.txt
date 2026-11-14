@@ -1,0 +1,15 @@
+# SHA-256 of every file in lib/, for the code matching the first printing, 2026.
+# Check from this folder with: sha256sum -c CHECKSUMS.txt   (macOS: shasum -a 256 -c CHECKSUMS.txt)
+d1c85de8ba140187033b26fb22d673a2a7bbdc24f8103626395fef6ee8e2e3d3 *lib/agent.py
+88516adbb458b970cea7252ca359f45f48c13c7cd8bd0280abd9772a5b024939 *lib/ch06.py
+af165e55e5805e0333296e46a4ba4b2bc63a542313e99b5e47f57afc9a543b98 *lib/ch07.py
+340677ee7622c5855adb5363363c2daedc4be2397f2680fffe3e26ccffda73b1 *lib/ch08.py
+fec30a385cd82c6c942e5cff6320b89c296e5e8d929c5cafe88ace1312718f4e *lib/ch09.py
+a5a8f12d2e051e3c540b828eed1f959569fd5948bf609cd14eae5ed04115aba9 *lib/ch10.py
+1d624592be950dd9d6d7fbf959f963da8bd5293b87e36c044c6cbd1a842ad2a8 *lib/ch11.py
+2d77857d35eede928f69cb91b93ff3a14c9474a261e668b4ae028224757a1d9a *lib/ch12.py
+3d9f51cc5a9858ee970697a7290b2677c34a957e573b32ae61235c1f0a05f889 *lib/ch13.py
+76266576b2b6c035942d483de9624cff0d200cc0ce9b00ca998c6790dffaa993 *lib/ch14.py
+5e1457a9e9e44b2df7975ea5e1d068b74b9be17ebe29bfa7b2a58fc0e11c4b0a *lib/ch15.py
+0dd03d404509d7a7b2055dd79042d1a28d6b727efb34931453d584074b45f41f *lib/ch16.py
+1a0acd153e8de2774c144f8bf955b2b37fbb22e2e57e85cec3aefdb9188fcd19 *lib/notes_server.py

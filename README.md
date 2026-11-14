@@ -1,0 +1,58 @@
+# Agentic AI: Foundations, Architectures, and Systems — Code
+
+The code for *Agentic AI: Foundations, Architectures, and Systems*, by Kevin A. Lee, PhD, Book 3 of the Computer Science Series. The book builds one agent, from a basic loop to a tested, secured multi-agent system, with a thin, provider-neutral model interface.
+
+This repository matches the **first printing, 2026**. Corrections are listed in [ERRATA.md](ERRATA.md).
+
+## What's here
+
+| Item | Contents |
+|---|---|
+| `lib/agent.py` | The agent of Chapter 5, assembled as Appendix A, Section A.3 says: Listings 5.1 to 5.4, Listing 5.6, and the `use` and `say` helpers from Listing 9.1 |
+| `lib/chNN.py` | Each chapter's listings, from Chapter 6 to 16, in library form: the definitions, with the printed demonstrations removed |
+| `lib/notes_server.py` | Listing 8.1, the small MCP server that Chapter 8's listings start as a separate process |
+| `CHECKSUMS.txt` | The SHA-256 hash of every file in `lib/` |
+| `ERRATA.md` | Corrections to the book and the code |
+
+Every file in `lib/` was generated from the book's listings, so it matches the printed code. There are no runnable lab scripts and no tests here: the book's labs are built on your own copy of the agent, and the automated tests for them belong to the graded labs.
+
+**Building it yourself is the point.** Type `agent.py` and each chapter's listings yourself, as Appendix A, Section A.3 describes, and compare your output with the book's. Use this copy to check your work or to unblock yourself.
+
+## Quick start
+
+**Python 3.12 or newer is recommended** (the listings were tested on 3.12 and 3.14; Chapter 5's lab states 3.10 as the minimum). The code uses only Python's standard library. NumPy is needed only for Listing 4.1.
+
+```text
+git clone https://github.com/coastalbreeze-ai/agentic-ai-book.git
+cd agentic-ai-book
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install numpy        # only for Listing 4.1
+```
+
+On Windows, also set `$env:PYTHONUTF8 = "1"` (Appendix A, Section A.2).
+
+The modules import each other by plain name (`from agent import *`), and Chapter 8 starts `notes_server.py` from the current folder, so work in `lib/`, or put your own scripts there:
+
+```text
+cd lib
+python -c "import agent, ch06, ch07, ch08, ch09, ch10, ch11, ch12, ch13, ch14, ch15, ch16; print('lib imports')"
+```
+
+To use `lib` from another folder, set `PYTHONPATH` to it, for example `export PYTHONPATH=$PWD/lib` (Windows PowerShell: `$env:PYTHONPATH = "$PWD\lib"`), and copy `notes_server.py` next to your Chapter 8 scripts.
+
+The scripted model, `ScriptedModel`, needs no network or API key. To use a local or hosted model, see Appendix A, Sections A.4 and A.5.
+
+## Safety
+
+Read Appendix A, Section A.6, before running anything with a real model. In short: never run model-written code outside a sandbox with no credentials and no network, give agents only a disposable folder, use fake data and fake secrets, attack only what you own, and set limits on steps, tokens, and spending.
+
+To check that your copy of `lib` is unchanged, run `sha256sum -c CHECKSUMS.txt` (macOS: `shasum -a 256 -c CHECKSUMS.txt`). The repository's `.gitattributes` stops Git from converting line endings, which would change the hashes.
+
+## What's not here
+
+The solutions manual, the graded labs and their starter code, reference solutions, and tests, exam materials, slides, and other instructor materials are not in this repository. Instructors can request them by email at [instructors@coastalbreeze.ai](mailto:instructors@coastalbreeze.ai).
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE), copyright 2026 Kevin A. Lee. The book's text is not covered by that license; it remains under the book's copyright, all rights reserved.
