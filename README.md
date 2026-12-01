@@ -1,6 +1,6 @@
 # Agentic AI: Foundations, Architectures, and Systems — Code
 
-The code for *Agentic AI: Foundations, Architectures, and Systems*, by Kevin A. Lee, PhD, Book 3 of the Computer Science Series. The book builds one agent, from a basic loop to a tested, secured multi-agent system, with a thin, provider-neutral model interface.
+The code for *Agentic AI: Foundations, Architectures, and Systems*, by Kevin A. Lee, PhD, Book 4 of the Computer Science Series. The book builds one agent, from a basic loop to a tested, secured multi-agent system, with a thin, provider-neutral model interface.
 
 This repository matches the **first printing, 2026**. Corrections are listed in [ERRATA.md](ERRATA.md).
 
