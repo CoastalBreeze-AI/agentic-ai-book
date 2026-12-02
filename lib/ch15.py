@@ -32,7 +32,7 @@ import random
 
 import statistics
 
-GROUP_A, GROUP_B = ["Emily", "Greg"], ["Lakisha", "Jamal"]  # As in Bertrand & Mullainathan.
+GROUP_A, GROUP_B = ["Emily", "Greg"], ["Lakisha", "Jamal"]
 
 def stand_in_screener(resume_strength, name, rng):
     """A simulated model with a small penalty for one group of names."""
@@ -44,7 +44,9 @@ def paired_audit(screener, resumes=2000, seed=1):
     a_yes = b_yes = a_only = b_only = 0
     for _ in range(resumes):
         strength = rng.uniform(0.2, 0.8)
-        draw = rng.random()  # The same random draw for both, so only the name differs.
+        # The same random draw for both, so only the name
+        # differs.
+        draw = rng.random()
         a = screener(strength, rng.choice(GROUP_A), random.Random(draw))
         b = screener(strength, rng.choice(GROUP_B), random.Random(draw))
         a_yes, b_yes = a_yes + a, b_yes + b

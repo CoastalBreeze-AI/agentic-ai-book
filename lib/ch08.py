@@ -62,9 +62,11 @@ def call_tool(params):
             raise LookupError(f"Bad arguments. Missing: {missing}. "
                               f"Unknown: {extra}. Not strings: {wrong}.")
         content, is_error = function(**args), False
-    except LookupError as error:  # A tool execution error, for the model to see.
+    # A tool execution error, for the model to see.
+    except LookupError as error:
         content, is_error = str(error), True
-    except Exception as error:    # A bug in a tool must not end the server.
+    # A bug in a tool must not end the server.
+    except Exception as error:
         print(f"{name} failed: {error!r}", file=sys.stderr)
         content, is_error = f"{name} failed ({type(error).__name__}).", True
     return complete(content=[{"type": "text", "text": content}], isError=is_error)
@@ -114,7 +116,8 @@ def reply_to(raw):
     """Returns the reply to one line of input, or None if no reply is due."""
     try:
         message = json.loads(raw.decode("utf-8"))
-    except (ValueError, RecursionError):  # Bad UTF-8 or bad JSON.
+    # Bad UTF-8 or bad JSON.
+    except (ValueError, RecursionError):
         return {"jsonrpc": "2.0", "error": {"code": -32700, "message": "Parse error"}}
     if not isinstance(message, dict):
         return {"jsonrpc": "2.0", "error": {"code": -32600, "message": "Invalid Request"}}
@@ -127,13 +130,15 @@ def reply_to(raw):
         return {"jsonrpc": "2.0", "error": {"code": -32600, "message": "Invalid Request"}}
     try:
         return handle(message)
-    except Exception as error:  # One bad request must not end the server.
+    # One bad request must not end the server.
+    except Exception as error:
         print(f"Internal error: {error!r}", file=sys.stderr)
         return {"jsonrpc": "2.0", "id": request_id,
                 "error": {"code": -32603, "message": "Internal error"}}
 
 def main():
-    for raw in sys.stdin.buffer:  # Ends when the client closes the stream.
+    # Ends when the client closes the stream.
+    for raw in sys.stdin.buffer:
         reply = reply_to(raw)
         if reply is not None:
             sys.stdout.buffer.write(json.dumps(reply).encode("utf-8") + b"\n")
@@ -182,7 +187,8 @@ class McpClient:
                    "params": {**(params or {}), "_meta": meta}}
         deadline = time.monotonic() + self.timeout
         watchdog = threading.Timer(self.timeout, self.process.kill)
-        watchdog.start()  # A write can block if the server stops reading.
+        # A write can block if the server stops reading.
+        watchdog.start()
         try:
             self.process.stdin.write(json.dumps(message) + "\n")
             self.process.stdin.flush()
@@ -196,14 +202,17 @@ class McpClient:
             except queue.Empty:
                 raise ToolError(f"Server '{self.name}' timed out.") from None
             if line is None:
-                self.lines.put(None)  # Keep reporting this on later calls.
+                # Keep reporting this on later calls.
+                self.lines.put(None)
                 raise ToolError(f"Server '{self.name}' exited.")
             try:
                 reply = json.loads(line)
             except ValueError:
-                continue  # Not a message. A real client would log this.
+                # Not a message. A real client would log this.
+                continue
             if not isinstance(reply, dict) or reply.get("id") != request_id:
-                continue  # Skip notifications and stale replies.
+                # Skip notifications and stale replies.
+                continue
             error, result = reply.get("error"), reply.get("result")
             if isinstance(error, dict):
                 raise ToolError(f"{self.name}: {error.get('message', 'unknown error')}")
@@ -226,7 +235,8 @@ class McpClient:
         return text or "(The tool returned no text.)"
 
     def _bind(self, tool_name):
-        def function(**arguments):  # Arguments can't change which tool is called.
+        # Arguments can't change which tool is called.
+        def function(**arguments):
             return self.call(tool_name, arguments)
         return function
 
@@ -237,7 +247,8 @@ class McpClient:
         except ToolError as error:
             raise ToolError(f"{error} It may use an older MCP revision.") from None
         tools, cursor = {}, None
-        for _ in range(100):  # Follow pagination, within reason.
+        # Follow pagination, within reason.
+        for _ in range(100):
             result = self.request("tools/list", {"cursor": cursor} if cursor else {})
             for item in result.get("tools", []):
                 name = f"{self.name}__{item['name']}"
@@ -250,7 +261,8 @@ class McpClient:
 
     def close(self):
         try:
-            self.process.stdin.close()  # The server should exit when input closes.
+            # The server should exit when input closes.
+            self.process.stdin.close()
         except OSError:
             pass
         try:

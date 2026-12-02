@@ -17,7 +17,8 @@ class ModelReply:
     input_tokens: int = 0
     output_tokens: int = 0
     stop_reason: str = "stop"  # or "length" or "content_filter"
-    provider_data: dict = field(default_factory=dict)  # opaque; stored untouched
+    # opaque; stored untouched
+    provider_data: dict = field(default_factory=dict)
 
 
 class ModelError(Exception):
@@ -197,7 +198,8 @@ def run_agent(model, task, tools, system="", limits=None, approve=None,
 
         over_budget = tokens > limits.max_tokens
         if over_budget or reply.stop_reason != "stop":
-            for call in reply.tool_calls:  # Leave no call unanswered.
+            # Leave no call unanswered.
+            for call in reply.tool_calls:
                 add_tool_result(call, "Error: not run; the run has stopped.", True)
             status = "budget_exceeded" if over_budget else "incomplete"
             return result(status, reply.text)
@@ -262,7 +264,8 @@ def workspace_tools(root):
 
     def run_tests():
         try:
-            done = subprocess.run(  # -B avoids reusing stale bytecode.
+            # -B avoids reusing stale bytecode.
+            done = subprocess.run(
                 [sys.executable, "-B", "-m", "unittest", "discover", "-s", str(root)],
                 cwd=root, capture_output=True, encoding="utf-8", errors="replace",
                 stdin=subprocess.DEVNULL, timeout=60,
@@ -364,8 +367,10 @@ class ChatCompletionsModel:
                 try:
                     args = raw if isinstance(raw, dict) else json.loads(raw)
                 except (json.JSONDecodeError, TypeError):
-                    args = None  # check_call() reports this to the model.
-                if isinstance(args, dict):  # Some models send null for unused
+                    # check_call() reports this to the model.
+                    args = None
+                # Some models send null for unused
+                if isinstance(args, dict):
                     args = {k: v for k, v in args.items() if v is not None}
                 calls.append(ToolCall(item.get("id") or f"call_{index}",
                                       item["function"]["name"], args))
@@ -375,7 +380,8 @@ class ChatCompletionsModel:
         usage = data.get("usage") or {}
         finish = choice.get("finish_reason")
         stop = finish if finish in ("length", "content_filter") else "stop"
-        # If a server omits usage, estimate about 4 characters per token.
+        # If a server omits usage, estimate about 4 characters
+        # per token.
         return ModelReply(
             message.get("content") or "", calls,
             usage.get("prompt_tokens", len(json.dumps(body)) // 4),

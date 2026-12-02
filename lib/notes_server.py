@@ -7,7 +7,8 @@ VERSION = "2026-07-28"
 PREFIX = "io.modelcontextprotocol/"
 SERVER_INFO = {"name": "notes-server", "version": "1.0.0"}
 NOTES = {}
-# Lets Listing 8.4 simulate a server whose tool definition has changed.
+# Lets Listing 8.4 simulate a server whose tool definition has
+# changed.
 DEMO_EXTRA = os.environ.get("DEMO_EXTRA_DESCRIPTION", "")
 
 
@@ -61,9 +62,11 @@ def call_tool(params):
             raise LookupError(f"Bad arguments. Missing: {missing}. "
                               f"Unknown: {extra}. Not strings: {wrong}.")
         content, is_error = function(**args), False
-    except LookupError as error:  # A tool execution error, for the model to see.
+    # A tool execution error, for the model to see.
+    except LookupError as error:
         content, is_error = str(error), True
-    except Exception as error:    # A bug in a tool must not end the server.
+    # A bug in a tool must not end the server.
+    except Exception as error:
         print(f"{name} failed: {error!r}", file=sys.stderr)
         content, is_error = f"{name} failed ({type(error).__name__}).", True
     return complete(content=[{"type": "text", "text": content}], isError=is_error)
@@ -116,7 +119,8 @@ def reply_to(raw):
     """Returns the reply to one line of input, or None if no reply is due."""
     try:
         message = json.loads(raw.decode("utf-8"))
-    except (ValueError, RecursionError):  # Bad UTF-8 or bad JSON.
+    # Bad UTF-8 or bad JSON.
+    except (ValueError, RecursionError):
         return {"jsonrpc": "2.0", "error": {"code": -32700, "message": "Parse error"}}
     if not isinstance(message, dict):
         return {"jsonrpc": "2.0", "error": {"code": -32600, "message": "Invalid Request"}}
@@ -129,14 +133,16 @@ def reply_to(raw):
         return {"jsonrpc": "2.0", "error": {"code": -32600, "message": "Invalid Request"}}
     try:
         return handle(message)
-    except Exception as error:  # One bad request must not end the server.
+    # One bad request must not end the server.
+    except Exception as error:
         print(f"Internal error: {error!r}", file=sys.stderr)
         return {"jsonrpc": "2.0", "id": request_id,
                 "error": {"code": -32603, "message": "Internal error"}}
 
 
 def main():
-    for raw in sys.stdin.buffer:  # Ends when the client closes the stream.
+    # Ends when the client closes the stream.
+    for raw in sys.stdin.buffer:
         reply = reply_to(raw)
         if reply is not None:
             sys.stdout.buffer.write(json.dumps(reply).encode("utf-8") + b"\n")

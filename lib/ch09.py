@@ -38,7 +38,8 @@ def delegate_tool(make_model, tools, budget, system="", limits=None, log=None):
         run = run_agent(MeteredModel(make_model(), budget), brief, tools,
                         system=system, limits=limits or Limits(max_steps=10))
         if log is not None:
-            log.append(run)  # Keep the transcript for debugging.
+            # Keep the transcript for debugging.
+            log.append(run)
         if run.status != "completed":
             last = next((m["content"] for m in reversed(run.messages)
                          if m["role"] == "assistant" and m["content"]), "")
@@ -87,7 +88,8 @@ def run_plan(tasks, run_task, workers=4):
         if unknown:
             raise ValueError(f"Task {task.id} needs unknown tasks: {sorted(unknown)}")
     order = TopologicalSorter({task.id: task.needs for task in tasks})
-    order.prepare()  # Raises CycleError if the plan can never finish.
+    # Raises CycleError if the plan can never finish.
+    order.prepare()
     results, running = {}, {}
     with ThreadPoolExecutor(max_workers=workers) as pool:
         while order.is_active():
@@ -108,7 +110,8 @@ def run_plan(tasks, run_task, workers=4):
                         results[task_id] = future.result()
                     except Exception:
                         for queued in running:
-                            queued.cancel()  # Running tasks can't be cancelled.
+                            # Running tasks can't be cancelled.
+                            queued.cancel()
                         raise
                     order.done(task_id)
     return results
@@ -197,6 +200,8 @@ def majority_accuracy(n, p, shared):
         return sum(comb(n, k) * q**k * (1 - q)**(n - k)
                    for k in range(n // 2 + 1, n + 1))
 
-    right = majority_given(shared + (1 - shared) * p)  # Common signal is right.
-    wrong = majority_given((1 - shared) * p)  # Common signal is wrong.
+    # Common signal is right.
+    right = majority_given(shared + (1 - shared) * p)
+    # Common signal is wrong.
+    wrong = majority_given((1 - shared) * p)
     return p * right + (1 - p) * wrong

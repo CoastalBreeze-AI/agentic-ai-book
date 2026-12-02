@@ -26,7 +26,8 @@ def blueprint(root, task, make_model, max_rounds=2):
     """Implement, test, and fix a bounded number of times, then return the result."""
     log = []
     tools = {name: tool for name, tool in workspace_tools(root).items()
-             if name != "run_tests"}  # The workflow runs the tests, not the agent.
+             # The workflow runs the tests, not the agent.
+             if name != "run_tests"}
     prompt = task
     for round_number in range(1, max_rounds + 1):
         result = run_agent(make_model(), prompt, tools)
@@ -66,7 +67,7 @@ from dataclasses import dataclass, field
 STRENGTH = {"proposed": 0, "literature": 1, "computational": 2, "experiment": 3,
             "replication": 4}
 
-INDEPENDENT = {"experiment", "replication"}  # Evidence that needs a real lab.
+INDEPENDENT = {"experiment", "replication"}
 
 def positive_predictive_value(prior, alpha=0.05, power=0.8):
     return power * prior / (power * prior + alpha * (1 - prior))
@@ -106,7 +107,7 @@ def choose_skill(usefulness, feasibility):
     """SayCan's idea: useful according to the LLM, and feasible right now."""
     return max(usefulness, key=lambda skill: usefulness[skill] * feasibility[skill])
 
-LIMITS = {"max_speed": 0.25, "keep_out": [(0.8, 1.2)]}  # m/s, and a zone near a person.
+LIMITS = {"max_speed": 0.25, "keep_out": [(0.8, 1.2)]}
 
 def safety_filter(command, limits=LIMITS):
     """Runs in the fast loop. The planner has no way to change these limits."""
@@ -117,7 +118,8 @@ def safety_filter(command, limits=LIMITS):
         return hold, "stopped: invalid command"
     start, end = sorted((command["position"], command["target"]))
     for low, high in limits["keep_out"]:
-        if start <= high and low <= end:  # The whole path, not only the target.
+        # The whole path, not only the target.
+        if start <= high and low <= end:
             return hold, "stopped: keep-out zone"
     speed = min(command["speed"], limits["max_speed"])
     note = "speed limited" if speed < command["speed"] else "allowed"

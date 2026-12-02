@@ -14,12 +14,14 @@ def compact(messages, budget, keep_recent=6, summarize=None,
     result = [dict(message) for message in messages]
     boundary = max(1, len(result) - keep_recent)
     while 1 < boundary < len(result) and result[boundary]["role"] == "tool":
-        boundary -= 1  # Back to the assistant message that made the calls.
+        # Back to the assistant message that made the calls.
+        boundary -= 1
 
     def over_budget():
         return estimate_tokens(result) + overhead > budget
 
-    older = [dict(message) for message in result[1:boundary]]  # For the summary.
+    # For the summary.
+    older = [dict(message) for message in result[1:boundary]]
     tool_names = {call["id"]: call["name"] for message in result
                   if message["role"] == "assistant"
                   for call in message["tool_calls"]}
@@ -177,7 +179,8 @@ class MemoryStore:
                 json.dump(data, file)
                 file.flush()
                 os.fsync(file.fileno())
-            os.replace(name, self.path)  # The old file survives a failed write.
+            # The old file survives a failed write.
+            os.replace(name, self.path)
         except BaseException:
             Path(name).unlink(missing_ok=True)
             raise
@@ -193,7 +196,8 @@ class MemoryStore:
             old = next((m for m in self._active() if m.id == replaces), None)
             if old is None:
                 raise ToolError(f"No active memory {replaces}. Use recall.")
-        new_id = self.next_id  # IDs are never reused, even after deletion.
+        # IDs are never reused, even after deletion.
+        new_id = self.next_id
         self.next_id += 1
         if old:
             old.replaced_by = new_id
@@ -214,14 +218,16 @@ class MemoryStore:
             score = overlap * (1 + 0.25 * recency + 0.25 * memory.importance / 10)
             scored.append((score, memory))
         scored.sort(key=lambda pair: -pair[0])
-        # JSON keeps a stored newline from forging an extra line of output.
+        # JSON keeps a stored newline from forging an extra line
+        # of output.
         lines = [json.dumps({"memory": m.id, "from": m.source, "text": m.text,
                              "age_days": round((now - m.created) / DAY)})
                  for _, m in scored[:k]]
         return "\n".join(lines) or "No matching memories."
 
     def forget(self, memory_id):
-        doomed = {memory_id}  # Also delete any earlier versions of this fact.
+        # Also delete any earlier versions of this fact.
+        doomed = {memory_id}
         while True:
             older = {m.id for m in self.items if m.replaced_by in doomed}
             if older <= doomed:

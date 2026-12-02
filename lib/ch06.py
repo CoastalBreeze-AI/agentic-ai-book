@@ -45,7 +45,8 @@ GOAL = ["box_a"]
 METHODS = {
     "bring_box": [["reach_box", "push_b_a"]],
     "reach_box": [["go_a_b"],                # Try this first.
-                  ["open_door", "go_a_b"]],  # If that fails, open the door.
+                  # If that fails, open the door.
+                  ["open_door", "go_a_b"]],
 }
 
 def decompose(tasks, state, actions, methods):
@@ -93,7 +94,8 @@ def simulate(policy, q, stale_cost, plan_cost=5, n=10, trials=20_000, seed=1):
             if policy == "always" and done > 0:
                 cost, stale = cost + plan_cost, False
             if stale:
-                cost += stale_cost  # The action fails or does damage.
+                # The action fails or does damage.
+                cost += stale_cost
                 if policy == "never":
                     failed = True
                 else:
@@ -115,7 +117,8 @@ class PlanTracker:
         self.steps = []
 
     def update_plan(self, steps):
-        for step in steps:  # Chapter 5's validator doesn't check array items.
+        # Chapter 5's validator doesn't check array items.
+        for step in steps:
             text = step.get("text") if isinstance(step, dict) else None
             status = step.get("status") if isinstance(step, dict) else None
             if not (isinstance(text, str) and text.strip()

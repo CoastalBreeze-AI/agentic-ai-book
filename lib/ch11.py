@@ -29,7 +29,8 @@ class Tracer:
         start = time.perf_counter()
         try:
             yield record
-        except BaseException as error:  # Includes a crash or a cancellation.
+        # Includes a crash or a cancellation.
+        except BaseException as error:
             record["status"] = "error"
             record["attributes"]["error.type"] = type(error).__name__
             raise
@@ -54,7 +55,8 @@ class TracedModel:
 
 def traced_tools(tools, tracer):
     def wrap(tool):
-        def function(**args):  # Records the tool's name, not its arguments.
+        # Records the tool's name, not its arguments.
+        def function(**args):
             with tracer.span(f"execute_tool {tool.name}",
                              **{"gen_ai.operation.name": "execute_tool"}):
                 return tool.function(**args)
@@ -122,7 +124,8 @@ class Journal:
                 raise ReplayError(f"Step {self.number}: recorded {row[0]}, got {kind}")
             value = json.loads(row[1])
         else:
-            value = perform()  # A crash here loses the result. See below.
+            # A crash here loses the result. See below.
+            value = perform()
             with self.db:
                 self.db.execute("INSERT INTO steps VALUES (?, ?, ?, ?)",
                                 (self.run_id, self.number, kind, json.dumps(value)))
@@ -146,7 +149,9 @@ def durable_tools(tools, journal):
     def wrap(tool):
         def function(**args):
             def perform():
-                try:  # Record every outcome, as the text the model will see.
+                # Record every outcome, as the text the model
+                # will see.
+                try:
                     return {"output": str(tool.function(**args))}
                 except ToolError as error:
                     return {"error": str(error)}
@@ -186,7 +191,8 @@ SCRIPT = [use(1, "pay", amount=40), say("Paid.")]
 def trial(durable, crash_when, use_key=False):
     """Runs until a simulated crash, then recovers by running the code again."""
     payments, crashed = Payments(), []
-    remote = ScriptedModel(list(SCRIPT))  # Keeps its place across attempts.
+    # Keeps its place across attempts.
+    remote = ScriptedModel(list(SCRIPT))
 
     def crash_once(point):
         if crash_when == point and not crashed:
@@ -202,7 +208,8 @@ def trial(durable, crash_when, use_key=False):
     def attempt(path):
         nonlocal remote
         if not durable:
-            remote = ScriptedModel(list(SCRIPT))  # A restart asks all over again.
+            # A restart asks all over again.
+            remote = ScriptedModel(list(SCRIPT))
         journal = Journal(path, "run-1")
 
         def pay(amount):
@@ -328,7 +335,8 @@ class ApprovalGate:
         elif level == DENY:
             allowed = False
         else:
-            allowed = self.ask(call) is True  # Anything else, such as a timeout, is no.
+            # Anything else, such as a timeout, is no.
+            allowed = self.ask(call) is True
         self.log.append({"tool": call.name, "args": call.args,
                          "level": level, "allowed": allowed})
         return allowed
@@ -342,9 +350,11 @@ def policy(call):
         return AUTO
     if call.name == "write_file":
         path = posixpath.normpath(call.args["path"].replace("\\", "/"))
-        return AUTO if path.startswith("drafts/") else ASK  # Stops drafts/../site.
+        # Stops drafts/../site.
+        return AUTO if path.startswith("drafts/") else ASK
     return DENY
 
 def reviewer(call):
     print(f"Asked about: {call.name} {call.args['path']}")
-    return None if call.args["path"].startswith("site/") else True  # No reply on site/.
+    # No reply on site/.
+    return None if call.args["path"].startswith("site/") else True

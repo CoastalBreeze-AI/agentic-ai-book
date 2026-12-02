@@ -12,7 +12,8 @@ from pathlib import Path
 class Case:
     id: str
     prompt: str
-    files: dict = field(default_factory=dict)  # The starting workspace.
+    # The starting workspace.
+    files: dict = field(default_factory=dict)
     graders: list = field(default_factory=list)
 
 def file_matches(path, pattern):
