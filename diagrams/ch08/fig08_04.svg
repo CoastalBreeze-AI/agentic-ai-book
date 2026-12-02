@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="A simplified A2A task lifecycle. A task goes from TASK_STATE_SUBMITTED to TASK_STATE_WORKING. From working it can pause in TASK_STATE_INPUT_REQUIRED or TASK_STATE_AUTH_REQUIRED and return to working, or end in TASK_STATE_COMPLETED, TASK_STATE_FAILED, or TASK_STATE_CANCELED. TASK_STATE_REJECTED is also a possible state.">
+<title>The A2A task lifecycle</title>
+<rect width="640" height="300" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/>
+  </marker>
+  <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6667F4"/>
+  </marker>
+</defs>
+<text x="530" y="28" font-size="12" fill="#6B7280" letter-spacing="1" text-anchor="middle">TERMINAL</text>
+<text x="296" y="288" font-size="12" fill="#6B7280" letter-spacing="1" text-anchor="middle">INTERRUPTED</text>
+<!-- transitions -->
+<g stroke="#1F2937" stroke-width="1.5" fill="none">
+  <line x1="182" y1="122" x2="215" y2="122" marker-end="url(#arrow)"/>
+  <line x1="374" y1="122" x2="435" y2="122" marker-end="url(#arrow)"/>
+  <path d="M374,114 C405,114 405,56 435,56" marker-end="url(#arrow)"/>
+  <path d="M374,130 C405,130 405,188 435,188" marker-end="url(#arrow)"/>
+</g>
+<g stroke="#6667F4" stroke-width="2.4">
+  <line x1="276" y1="140" x2="276" y2="204" marker-end="url(#arrowAccent)"/>
+  <line x1="316" y1="210" x2="316" y2="146" marker-end="url(#arrowAccent)"/>
+</g>
+<!-- states -->
+<g font-size="13" fill="#1F2937" text-anchor="middle" font-family="Consolas, DejaVu Sans Mono, monospace">
+  <rect x="20" y="104" width="160" height="36" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="100" y="126">TASK_STATE_SUBMITTED</text>
+  <rect x="218" y="104" width="156" height="36" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.6"/>
+  <text x="296" y="126" font-weight="600">TASK_STATE_WORKING</text>
+  <rect x="438" y="38" width="182" height="36" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="529" y="60">TASK_STATE_COMPLETED</text>
+  <rect x="438" y="104" width="182" height="36" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="529" y="126">TASK_STATE_FAILED</text>
+  <rect x="438" y="170" width="182" height="36" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="529" y="192">TASK_STATE_CANCELED</text>
+  <rect x="186" y="212" width="220" height="56" rx="6" fill="#ECECFE" stroke="#6667F4" stroke-width="2.4"/>
+  <text x="296" y="235">TASK_STATE_INPUT_REQUIRED</text>
+  <text x="296" y="255">TASK_STATE_AUTH_REQUIRED</text>
+</g>
+<text x="620" y="232" font-size="12" fill="#6B7280" text-anchor="end">(also: <tspan font-family="Consolas, DejaVu Sans Mono, monospace" font-size="13">TASK_STATE_REJECTED</tspan>)</text>
+</svg>

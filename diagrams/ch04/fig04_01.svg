@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="178" viewBox="0 0 640 178" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="The core generation loop of an LLM. Text becomes tokens, then embeddings, which pass through the Transformer layers to produce scores and then probabilities. The model samples a token, appends the chosen token to the sequence, and repeats.">
+<title>The core generation loop of an LLM</title>
+<rect width="640" height="178" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/>
+  </marker>
+  <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#6667F4"/>
+  </marker>
+</defs>
+<!-- forward pipeline -->
+<g font-size="13" fill="#1F2937" text-anchor="middle">
+  <rect x="17" y="24" width="54" height="44" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="44" y="51">text</text>
+  <rect x="95" y="24" width="70" height="44" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="130" y="51">tokens</text>
+  <rect x="189" y="24" width="98" height="44" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="238" y="51">embeddings</text>
+  <rect x="311" y="24" width="96" height="44" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="359" y="43">Transformer</text>
+  <text x="359" y="60">layers</text>
+  <rect x="431" y="24" width="68" height="44" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="465" y="51">scores</text>
+  <rect x="523" y="24" width="100" height="44" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="573" y="51">probabilities</text>
+</g>
+<g stroke="#1F2937" stroke-width="1.5">
+  <line x1="72" y1="46" x2="92" y2="46" marker-end="url(#arrow)"/>
+  <line x1="166" y1="46" x2="186" y2="46" marker-end="url(#arrow)"/>
+  <line x1="288" y1="46" x2="308" y2="46" marker-end="url(#arrow)"/>
+  <line x1="408" y1="46" x2="428" y2="46" marker-end="url(#arrow)"/>
+  <line x1="500" y1="46" x2="520" y2="46" marker-end="url(#arrow)"/>
+</g>
+<!-- the loop -->
+<g stroke="#6667F4" stroke-width="2.4" fill="none">
+  <line x1="573" y1="70" x2="573" y2="113" marker-end="url(#arrowAccent)"/>
+  <line x1="521" y1="136" x2="465" y2="136" marker-end="url(#arrowAccent)"/>
+  <path d="M220,136 L140,136 Q130,136 130,126 L130,73" marker-end="url(#arrowAccent)"/>
+</g>
+<g font-size="13" fill="#1F2937" text-anchor="middle">
+  <rect x="523" y="116" width="100" height="40" rx="6" fill="#ECECFE" stroke="#6667F4" stroke-width="2.2"/>
+  <text x="573" y="141">sample a token</text>
+  <rect x="220" y="116" width="242" height="40" rx="6" fill="#ECECFE" stroke="#6667F4" stroke-width="2.2"/>
+  <text x="341" y="141">append the chosen token and repeat</text>
+</g>
+</svg>

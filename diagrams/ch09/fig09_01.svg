@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="252" viewBox="0 0 640 252" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Two ways to involve another agent. As a tool: the user talks to the lead, which sends a brief to a worker and gets a result back; the lead stays responsible, and the worker sees only the brief. As a handoff: the user talks to triage, which hands off to refunds, and the history moves too; refunds now responds to the user.">
+<title>Agent as a tool versus handoff</title>
+<rect width="640" height="252" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/>
+  </marker>
+</defs>
+<text x="20" y="26" font-size="12" fill="#6B7280" letter-spacing="1">AGENT AS A TOOL</text>
+<text x="360" y="26" font-size="12" fill="#6B7280" letter-spacing="1">HANDOFF</text>
+<line x1="338" y1="16" x2="338" y2="236" stroke="#D1D5DB" stroke-width="1.5" stroke-dasharray="5 5"/>
+<!-- agent as a tool -->
+<g stroke="#1F2937" stroke-width="1.5" fill="none">
+  <line x1="82" y1="78" x2="124" y2="78" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <line x1="203" y1="78" x2="252" y2="78" marker-end="url(#arrow)"/>
+  <path d="M291,98 L291,124 L165,124 L165,102" marker-end="url(#arrow)"/>
+</g>
+<g font-size="12" fill="#1F2937" text-anchor="middle">
+  <text x="228" y="70">brief</text>
+  <text x="228" y="142">result</text>
+</g>
+<g font-size="14" fill="#1F2937" text-anchor="middle">
+  <rect x="20" y="60" width="60" height="36" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="50" y="83">User</text>
+  <rect x="127" y="60" width="74" height="36" rx="6" fill="#ECECFE" stroke="#6667F4" stroke-width="2.4"/>
+  <text x="164" y="83" font-weight="600">Lead</text>
+  <rect x="255" y="60" width="72" height="36" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="291" y="83">Worker</text>
+</g>
+<g font-size="13" fill="#1F2937">
+  <text x="20" y="208">The lead stays responsible.</text>
+  <text x="20" y="228">The worker sees only the brief.</text>
+</g>
+<!-- handoff -->
+<g stroke="#1F2937" stroke-width="1.5" fill="none">
+  <line x1="422" y1="78" x2="476" y2="78" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <line x1="520" y1="98" x2="520" y2="148" marker-end="url(#arrow)"/>
+  <line x1="422" y1="170" x2="476" y2="170" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+</g>
+<text x="528" y="128" font-size="12" fill="#1F2937">history moves too</text>
+<g font-size="14" fill="#1F2937" text-anchor="middle">
+  <rect x="360" y="60" width="60" height="36" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="390" y="83">User</text>
+  <rect x="479" y="60" width="82" height="36" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="520" y="83">Triage</text>
+  <rect x="360" y="152" width="60" height="36" rx="6" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="390" y="175">User</text>
+  <rect x="479" y="152" width="82" height="36" rx="6" fill="#ECECFE" stroke="#6667F4" stroke-width="2.4"/>
+  <text x="520" y="175" font-weight="600">Refunds</text>
+</g>
+<text x="360" y="228" font-size="13" fill="#1F2937">Refunds now responds.</text>
+</svg>

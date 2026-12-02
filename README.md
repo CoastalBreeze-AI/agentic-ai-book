@@ -11,6 +11,7 @@ This repository matches the **first printing, 2026**. Corrections are listed in 
 | `lib/agent.py` | The agent of Chapter 5, assembled as Appendix A, Section A.3 says: Listings 5.1 to 5.4, Listing 5.6, and the `use` and `say` helpers from Listing 9.1 |
 | `lib/chNN.py` | Each chapter's listings, from Chapter 6 to 16, in library form: the definitions, with the printed demonstrations removed |
 | `lib/notes_server.py` | Listing 8.1, the small MCP server that Chapter 8's listings start as a separate process |
+| `diagrams/` | The book's 9 diagrams as SVG files, one per figure (`chNN/figNN_MM.svg` is Figure N.M). They're part of the book, not the code: see License below |
 | `CHECKSUMS.txt` | The SHA-256 hash of every file in `lib/` |
 | `ERRATA.md` | Corrections to the book and the code |
 
@@ -55,4 +56,4 @@ The solutions manual, the graded labs and their starter code, reference solution
 
 ## License
 
-The code in this repository is released under the [MIT License](LICENSE), copyright 2026 Kevin A. Lee. The book's text is not covered by that license; it remains under the book's copyright, all rights reserved.
+The code in this repository is released under the [MIT License](LICENSE), copyright 2026 Kevin A. Lee. The book's text is not covered by that license; it remains under the book's copyright, all rights reserved. The diagrams in `diagrams/` are part of the book too: they are copyright 2026 Kevin A. Lee, all rights reserved, and not covered by the MIT License.
