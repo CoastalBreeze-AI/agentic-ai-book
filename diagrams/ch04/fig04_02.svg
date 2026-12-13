@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="226" viewBox="0 0 640 226" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Messages become a single token sequence. Four messages, with the roles system, user, assistant, and tool, go into one continuous sequence. The system message (You are a coding agent. Never delete files.), the user message (Summarize README.md.), the read_file tool call from the assistant, and the tool result, which is the contents of README.md, follow one another, separated only by opening and closing role markers. The sequence ends with an opening assistant marker.">
+<title>Messages become a single token sequence</title>
+<rect width="640" height="226" fill="#FFFFFF"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1F2937"/>
+  </marker>
+</defs>
+<g font-size="12" fill="#6B7280" letter-spacing="1">
+  <text x="16" y="26">MESSAGES</text>
+  <text x="120" y="26">ONE TOKEN SEQUENCE</text>
+</g>
+<rect x="120" y="38" width="504" height="172" rx="6" fill="#ECECFE" stroke="#6667F4" stroke-width="2.4"/>
+<rect x="16" y="49" width="76" height="26" rx="5" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="54" y="66.5" font-size="13" fill="#1F2937" text-anchor="middle">system</text>
+<line x1="93" y1="62" x2="117" y2="62" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="129" y="66" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" fill="#1F2937"><tspan fill="#4B4FD1" font-weight="600">&lt;system&gt;</tspan> You are a coding agent. Never delete files. <tspan fill="#4B4FD1" font-weight="600">&lt;/system&gt;</tspan></text>
+<rect x="16" y="80" width="76" height="26" rx="5" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="54" y="97.5" font-size="13" fill="#1F2937" text-anchor="middle">user</text>
+<line x1="93" y1="93" x2="117" y2="93" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="129" y="97" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" fill="#1F2937"><tspan fill="#4B4FD1" font-weight="600">&lt;user&gt;</tspan> Summarize README.md. <tspan fill="#4B4FD1" font-weight="600">&lt;/user&gt;</tspan></text>
+<rect x="16" y="111" width="76" height="26" rx="5" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="54" y="128.5" font-size="13" fill="#1F2937" text-anchor="middle">assistant</text>
+<line x1="93" y1="124" x2="117" y2="124" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="129" y="128" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" fill="#1F2937"><tspan fill="#4B4FD1" font-weight="600">&lt;assistant&gt;</tspan> {"tool": "read_file", "args": {"path": "README.md"}} <tspan fill="#4B4FD1" font-weight="600">&lt;/assistant&gt;</tspan></text>
+<rect x="16" y="142" width="76" height="26" rx="5" fill="#F3F4F6" stroke="#1F2937" stroke-width="1.2"/>
+<text x="54" y="159.5" font-size="13" fill="#1F2937" text-anchor="middle">tool</text>
+<line x1="93" y1="155" x2="117" y2="155" stroke="#1F2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="129" y="159" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" fill="#1F2937"><tspan fill="#4B4FD1" font-weight="600">&lt;tool&gt;</tspan> ...the contents of README.md... <tspan fill="#4B4FD1" font-weight="600">&lt;/tool&gt;</tspan></text>
+<text x="129" y="190" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="11.5" fill="#4B4FD1" font-weight="600">&lt;assistant&gt;</text>
+</svg>
