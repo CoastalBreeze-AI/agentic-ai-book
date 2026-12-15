@@ -15,13 +15,15 @@ This repository matches the **first printing, 2026**. Corrections are listed in 
 | `CHECKSUMS.txt` | The SHA-256 hash of every file in `lib/` |
 | `ERRATA.md` | Corrections to the book and the code |
 
-Every file in `lib/` was generated from the book's listings, so it matches the printed code. There are no runnable lab scripts and no tests here: the book's labs are built on your own copy of the agent, and the automated tests for them belong to the graded labs.
+Every file in `lib/` was generated from the book's listings, so it matches the printed code. There are no runnable lab scripts and no tests here: in the book's labs, you extend your own copy of the agent, and the automated tests for them belong to the graded labs.
 
-**Building it yourself is the point.** Type `agent.py` and each chapter's listings yourself, as Appendix A, Section A.3 describes, and compare your output with the book's. Use this copy to check your work or to unblock yourself.
+**Download it and use it.** You don't need to type `agent.py` or the chapters' listings (Appendix A, Section A.3). The labs teach by having you run the agent, test it, break it, and extend it. Typing is optional: Chapter 5's first lab task suggests typing the agent loop, `run_agent`. Keep an untouched copy, so that you can go back to it after you change a file.
 
 ## Quick start
 
 **Python 3.12 or newer is recommended** (the listings were tested on 3.12 and 3.14; Chapter 5's lab states 3.10 as the minimum). The code uses only Python's standard library. NumPy is needed only for Listing 4.1.
+
+No Git? On this page, choose **Code**, then **Download ZIP**, and unzip it. Otherwise, clone the repository:
 
 ```text
 git clone https://github.com/coastalbreeze-ai/agentic-ai-book.git
