@@ -11,11 +11,12 @@ This repository matches the **first printing, 2026**. Corrections are listed in 
 | `lib/agent.py` | The agent of Chapter 5, assembled as Appendix A, Section A.3 says: Listings 5.1 to 5.4, Listing 5.6, and the `use` and `say` helpers from Listing 9.1 |
 | `lib/chNN.py` | Each chapter's listings, from Chapter 6 to 16, in library form: the definitions, with the printed demonstrations removed |
 | `lib/notes_server.py` | Listing 8.1, the small MCP server that Chapter 8's listings start as a separate process |
+| `demos/chNN_demo.py` | The demonstrations that `lib/` leaves out, one runnable script per chapter, from Chapter 1 to 16. Each prints the output shown in the book |
 | `diagrams/` | The book's 10 diagrams as SVG files, one per figure (`chNN/figNN_MM.svg` is Figure N.M). They're part of the book, not the code: see License below |
 | `CHECKSUMS.txt` | The SHA-256 hash of every file in `lib/` |
 | `ERRATA.md` | Corrections to the book and the code |
 
-Every file in `lib/` was generated from the book's listings, so it matches the printed code. There are no runnable lab scripts and no tests here: in the book's labs, you extend your own copy of the agent, and the automated tests for them belong to the graded labs.
+Every file in `lib/` was generated from the book's listings, so it matches the printed code. The scripts in `demos/` were generated the same way. There are no solutions to the lab tasks and no tests here: in the book's labs, you extend your own copy of the agent, and the automated tests for them belong to the graded labs.
 
 **Download it and use it.** You don't need to type `agent.py` or the chapters' listings (Appendix A, Section A.3). The labs teach by having you run the agent, test it, break it, and extend it. Typing is optional: Chapter 5's first lab task suggests typing the agent loop, `run_agent`. Keep an untouched copy, so that you can go back to it after you change a file.
 
@@ -41,6 +42,14 @@ The modules import each other by plain name (`from agent import *`), and Chapter
 cd lib
 python -c "import agent, ch06, ch07, ch08, ch09, ch10, ch11, ch12, ch13, ch14, ch15, ch16; print('lib imports')"
 ```
+
+**Run a chapter's demonstrations** from the repository's top folder (from `lib/`, run `cd ..` first):
+
+```text
+python demos/ch05_demo.py
+```
+
+They use scripted models and simulations, so they need no network or API key, and each takes a few seconds at most. Only Chapter 4's needs NumPy. They import `lib/`, so if you change a file there, the demonstrations run your version. Listing 12.4, a Docker command, isn't included.
 
 To use `lib` from another folder, set `PYTHONPATH` to it, for example `export PYTHONPATH=$PWD/lib` (Windows PowerShell: `$env:PYTHONPATH = "$PWD\lib"`), and copy `notes_server.py` next to your Chapter 8 scripts.
 
